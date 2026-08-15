@@ -1,0 +1,10 @@
+# dsh-balance-cost bundle patch: insert the balance+cost chip into the profile.
+# The row is both a host entry (lib/index.js, which registers the same-origin
+# balance route) and a browser-roster client module (lib/client.js via the
+# dsh.client manifest). The client face reads the `tokenUsage` projection,
+# fetches the account balance from the host route, and renders both figures in
+# the composer dock (the stats strip at the bottom of the session), replacing
+# the shipped token stats cell (`stats`).
+- insert:
+    - id: balance-cost
+      name: dsh-balance-cost
